@@ -5,37 +5,31 @@ import java.util.Map;
 
 public class InventoryService {
 
-    private HashMap<String, Integer> roomInventory;
-    private HashMap<String, Double> roomPrices;
-    private HashMap<String, String> roomAmenities;
+    private HashMap<String, Integer> roomInventory = new HashMap<>();
 
-    public InventoryService() {
-
-        roomInventory = new HashMap<>();
-        roomPrices = new HashMap<>();
-        roomAmenities = new HashMap<>();
-    }
-
-    public void addRoom(String roomType,
-                        int count,
-                        double price,
-                        String amenities) {
-
+    public void addRoomType(String roomType, int count) {
         roomInventory.put(roomType, count);
-        roomPrices.put(roomType, price);
-        roomAmenities.put(roomType, amenities);
     }
 
-    public HashMap<String, Integer> getRoomInventory() {
-        return roomInventory;
+    public boolean isAvailable(String roomType) {
+
+        return roomInventory.getOrDefault(roomType, 0) > 0;
     }
 
-    public HashMap<String, Double> getRoomPrices() {
-        return roomPrices;
+    public void decrementRoom(String roomType) {
+
+        roomInventory.put(roomType,
+                roomInventory.get(roomType) - 1);
     }
 
-    public HashMap<String, String> getRoomAmenities() {
-        return roomAmenities;
-    }
+    public void displayInventory() {
 
+        System.out.println("\nCurrent Inventory");
+
+        for (String room : roomInventory.keySet()) {
+
+            System.out.println(room + " : "
+                    + roomInventory.get(room));
+        }
+    }
 }

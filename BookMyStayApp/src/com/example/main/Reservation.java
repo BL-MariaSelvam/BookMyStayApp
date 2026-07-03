@@ -5,6 +5,7 @@ public class Reservation {
     private String guestName;
     private String roomType;
     private int nights;
+    private String assignedRoomId;
 
     public Reservation(int reservationId,
                        String guestName,
@@ -33,12 +34,21 @@ public class Reservation {
         return nights;
     }
 
+    public String getAssignedRoomId() {
+        return assignedRoomId;
+    }
+
+    public void setAssignedRoomId(String assignedRoomId) {
+        this.assignedRoomId = assignedRoomId;
+    }
+
     @Override
     public String toString() {
 
         return "Reservation ID : " + reservationId +
-                "\nGuest Name : " + guestName +
+                "\nGuest : " + guestName +
                 "\nRoom Type : " + roomType +
+                "\nRoom ID : " + assignedRoomId +
                 "\nNights : " + nights;
     }
 }
